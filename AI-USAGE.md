@@ -41,3 +41,13 @@ performance is claimed and no hidden-test predictions were submitted.
 This records AI assistance; it does not claim independent student verification.
 Every group member remains responsible for reviewing and explaining the
 submitted analysis and code.
+
+## Assessment 2
+
+OpenAI Codex used the project brief and the Assessment 1 modelling plan to
+prepare the final notebook. Assistance covered chronological model comparison,
+frozen-block history, threshold selection, class and subgroup evaluation,
+the commissioner brief, and the local prediction-file exporter. The exporter
+includes a synthetic input check. The official test input was unavailable
+during development. Group members should review the code and interpretations
+before submission.
