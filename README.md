@@ -1,10 +1,55 @@
-# DSAA1001 Assessment 1: Chicago Food Inspections
+# DSAA1001: Chicago Food Inspections
 
-**Submission notebook:** [Assessment_1_EDA.ipynb](Assessment_1_EDA.ipynb).
+- **Assessment 1:** [Exploratory analysis notebook](Assessment_1_EDA.ipynb)
+- **Assessment 2:** [Final modelling and prediction notebook](Assessment_2_Final.ipynb)
+- **Assessment 2 course-methods comparison:** [Chronological cross-validation and candidate predictions](Assessment_2_Course_Methods.ipynb). Select Restart Kernel / Run All with the same inputs to produce `predictions_course_methods.csv`.
 
 Predict whether a food inspection will Fail using information available before
-the inspection begins. This repository contains the Assessment 1 EDA notebook
-and all of its saved inputs. No model has been trained for this submission.
+the inspection begins. Assessment 2 includes the revised EDA, model comparisons,
+the internal evaluation, the commissioner brief and the prediction exporter.
+
+## Latest Assessment 2 results
+
+The course-methods comparison selects logistic regression with historical
+failure rates for comparable inspections. It scored 0.6060 mean Macro-F1 on
+three chronological development folds (2022–2024) and 0.5882 on the
+January–September 2026 internal evaluation. The threshold of 0.31 comes from
+2025 validation. The teaching team holds the official test outcomes.
+
+| Notebook | Main result |
+| --- | --- |
+| [Peer failure rates](Assessment_2_Peer_Rates.ipynb) | Tests historical rates for comparable inspections, including cases with no linked visits. |
+| [Course methods](Assessment_2_Course_Methods.ipynb) | Compares model families, class balancing and K-means features using chronological folds. |
+| [XGBoost and CatBoost](Assessment_2_Boosting.ipynb) | Compares both libraries with logistic regression on the same feature inputs and time splits. |
+| [Data analysis](Assessment_2_Data_Analysis.ipynb) | Examines changes over time and tests how much each feature group adds to the model. |
+| [Re-inspection errors](Assessment_2_Reinspection.ipynb) | Tests a separate threshold and prior-visit features. Under the same 2,133-visit preparation budget, model ranking covered 748 historical failures compared with 666 by inspection-type failure rate. |
+| [Specific violation codes](Assessment_2_Violation_Codes.ipynb) | Tests whether individual historical codes improve re-inspection ranking. Adding them raised the development average to 0.6066 and scored 0.5856 on the 2026 internal evaluation. |
+
+The figures for [model selection](stage2_figures/04_course_cross_validation.png),
+[feature ablation](stage2_figures/12_feature_ablation.png),
+[re-inspection ranking](stage2_figures/16_violation_code_ranking.png), and
+[fixed-budget preparation](stage2_figures/17_same_budget_findings.png) are in
+the repository. The XGBoost and CatBoost experiment uses those libraries in
+addition to the standard project requirements. Its first cell lists the
+tested versions.
+
+## Reproduce Assessment 2
+
+1. Install the dependencies in `requirements.txt` before going offline.
+2. Save `test_input.csv` from the teaching team's `hidden_test_release.zip` as
+   `data/official/hidden_test.csv`. The release contains 654 inspection records
+   with pre-inspection fields.
+3. With the repository root as the working directory, open
+   `Assessment_2_Final.ipynb` and choose Restart Kernel / Run All. The last cell
+   writes `predictions.csv` at the repository root.
+4. Use the checker from the release to verify the output:
+
+   ```sh
+   python path/to/check_predictions.py predictions.csv data/official/hidden_test.csv
+   ```
+
+The checker verifies the IDs and binary label format. The teaching team holds
+the outcome labels for official scoring.
 
 ## Contents and A1 Coverage
 
@@ -20,7 +65,7 @@ and all of its saved inputs. No model has been trained for this submission.
 | `requirements.txt` | Python dependencies |
 | `AI-USAGE.md` | Tools used, assistance scope and limits |
 
-## Run Offline
+## Run Assessment 1 Offline
 
 Use Python 3.11 or later; the verified environment uses Python 3.13. Prepare
 dependencies before disconnecting from the network:
@@ -130,12 +175,9 @@ identity issue and is not included in `isna()` missing counts.
 | Location | 690 | 0.3475% |
 
 
-## Submission Scope
+## Assessment 2 Deliverables
 
-This is Assessment 1. Model fitting, hidden-test `predictions.csv`, the
-commissioner brief and final presentation belong to Assessment 2. The A1
-modelling plan is in the notebook rather than a separate report.
-
-The GitHub upload does not submit anything to the course platform. Complete
-any platform-specific group identification and submit the required notebook
-or repository link before the A1 deadline: **30 October 2026, 23:59**.
+Submit the final notebook and `predictions.csv` on the course platform by
+**4 December 2026, 23:59**. The commissioner brief is in the final notebook.
+Complete the presentation by either meeting the TA in the final lab or
+submitting a video, as specified in the project brief.
