@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 data/*.csv
+/data/official/
+/predictions.csv

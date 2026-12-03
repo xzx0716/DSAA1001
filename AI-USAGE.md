@@ -56,8 +56,8 @@ After the teaching team released the test input, OpenAI Codex helped run the
 final notebook with external network connections blocked and verify the
 654-row export with the teaching team's checker. Codex also helped compare
 boosted trees and a logistic regression with additional recent-outcome
-features on chronological 2022–2025 validation folds. The submission model
-and its 0.60 threshold were retained. The experiments used historical labels
+features on chronological 2022–2025 validation folds. That round retained the
+original model and its 0.60 threshold. The experiments used historical labels
 only.
 
 Codex implemented and evaluated a separate peer-history candidate using
@@ -92,3 +92,9 @@ ranking comparison using the historical snapshot.
 Codex tested individual historical violation-code indicators with training-fold
 frequency cutoffs and chronological validation. Assistance also covered the
 presentation outline and figures for the re-inspection and fixed-budget results.
+
+The submission notebook uses the selected model from the course-methods
+comparison: unweighted logistic regression with smoothed comparable-inspection
+failure rates and a threshold of 0.31. Codex consolidated the final notebook,
+aligned the export filename with the course template, and verified a fresh
+offline execution and the resulting prediction file.

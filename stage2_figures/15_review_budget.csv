@@ -1,4 +1,0 @@
-method,reviewed,failures found,hit rate,Fail coverage
-Historical inspection-type rate,2133,666,0.31223628691983124,0.29785330948121647
-Existing model,2133,748,0.3506797937177684,0.334525939177102
-Previous-episode features,2133,746,0.3497421472105016,0.3336314847942755

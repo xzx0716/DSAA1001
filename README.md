@@ -1,44 +1,28 @@
 # DSAA1001: Chicago Food Inspections
 
-- **Assessment 1:** [Exploratory analysis notebook](Assessment_1_EDA.ipynb)
-- **Assessment 2:** [Final modelling and prediction notebook](Assessment_2_Final.ipynb)
-- **Assessment 2 course-methods comparison:** [Chronological cross-validation and candidate predictions](Assessment_2_Course_Methods.ipynb). Select Restart Kernel / Run All with the same inputs to produce `predictions_course_methods.csv`.
+**Assessment 2 submission notebook:** [Assessment_2_Final.ipynb](Assessment_2_Final.ipynb).
 
 Predict whether a food inspection will Fail using information available before
 the inspection begins. Assessment 2 includes the revised EDA, model comparisons,
 the internal evaluation, the commissioner brief and the prediction exporter.
 
-## Latest Assessment 2 results
+## Final model
 
-The course-methods comparison selects logistic regression with historical
+The final model is unweighted logistic regression with smoothed historical
 failure rates for comparable inspections. It scored 0.6060 mean Macro-F1 on
 three chronological development folds (2022–2024) and 0.5882 on the
 January–September 2026 internal evaluation. The threshold of 0.31 comes from
 2025 validation. The teaching team holds the official test outcomes.
 
-| Notebook | Main result |
-| --- | --- |
-| [Peer failure rates](Assessment_2_Peer_Rates.ipynb) | Tests historical rates for comparable inspections, including cases with no linked visits. |
-| [Course methods](Assessment_2_Course_Methods.ipynb) | Compares model families, class balancing and K-means features using chronological folds. |
-| [XGBoost and CatBoost](Assessment_2_Boosting.ipynb) | Compares both libraries with logistic regression on the same feature inputs and time splits. |
-| [Data analysis](Assessment_2_Data_Analysis.ipynb) | Examines changes over time and tests how much each feature group adds to the model. |
-| [Re-inspection errors](Assessment_2_Reinspection.ipynb) | Tests a separate threshold and prior-visit features. Under the same 2,133-visit preparation budget, model ranking covered 748 historical failures compared with 666 by inspection-type failure rate. |
-| [Specific violation codes](Assessment_2_Violation_Codes.ipynb) | Tests whether individual historical codes improve re-inspection ranking. Adding them raised the development average to 0.6066 and scored 0.5856 on the 2026 internal evaluation. |
-
-The figures for [model selection](stage2_figures/04_course_cross_validation.png),
-[feature ablation](stage2_figures/12_feature_ablation.png),
-[re-inspection ranking](stage2_figures/16_violation_code_ranking.png), and
-[fixed-budget preparation](stage2_figures/17_same_budget_findings.png) are in
-the repository. The XGBoost and CatBoost experiment uses those libraries in
-addition to the standard project requirements. Its first cell lists the
-tested versions.
-
 ## Reproduce Assessment 2
 
-1. Install the dependencies in `requirements.txt` before going offline.
+1. Install the dependencies before going offline with
+   `python -m pip install -r requirements.txt`. The verified environment uses
+   Python 3.13 and scikit-learn 1.8.0.
 2. Save `test_input.csv` from the teaching team's `hidden_test_release.zip` as
    `data/official/hidden_test.csv`. The release contains 654 inspection records
-   with pre-inspection fields.
+   with pre-inspection fields. The course handoff bundle includes this file at
+   the expected path.
 3. With the repository root as the working directory, open
    `Assessment_2_Final.ipynb` and choose Restart Kernel / Run All. The last cell
    writes `predictions.csv` at the repository root.
@@ -51,32 +35,16 @@ tested versions.
 The checker verifies the IDs and binary label format. The teaching team holds
 the outcome labels for official scoring.
 
-## Contents and A1 Coverage
+## Repository contents
 
 | Path / notebook section | Purpose |
 | --- | --- |
-| `Assessment_1_EDA.ipynb` | The single submission notebook at the repository root; executed outputs and Markdown explanations |
-| Notebook Section 3 | Eight figure outputs, comparisons, findings, modelling implications and limitations |
-| Notebook Section 4 | Evidence-based data-quality table covering 14 issues |
-| Notebook Sections 5-6 | Feature availability, establishment overlap, baseline and time-respecting evaluation plan |
+| `Assessment_2_Final.ipynb` | Revised EDA, feature checks, chronological model comparison, internal evaluation, commissioner brief and prediction export |
 | `data/*.csv.gz` | Complete frozen raw snapshot, losslessly compressed |
 | `data/download_metadata.json` | Original download source, time, date window, rows and columns |
 | `data/documentation/` | Official data dictionary and source-verification record |
 | `requirements.txt` | Python dependencies |
 | `AI-USAGE.md` | Tools used, assistance scope and limits |
-
-## Run Assessment 1 Offline
-
-Use Python 3.11 or later; the verified environment uses Python 3.13. Prepare
-dependencies before disconnecting from the network:
-
-```sh
-python -m pip install -r requirements.txt
-```
-
-Open `Assessment_1_EDA.ipynb` in a Jupyter-compatible editor, select
-the prepared Python environment and choose Restart Kernel / Run All.
-Use the repository root as the working directory.
 
 The notebook reads the included `.csv.gz` directly with pandas. No manual
 decompression, data download, package installation or Git LFS is needed during
@@ -84,10 +52,9 @@ Run All. The original CSV exceeds GitHub's ordinary-file limit; gzip preserves
 every CSV byte. The notebook verifies the decompressed original SHA-256 before
 analysis. The metadata's `csv_file` refers to that original CSV filename.
 
-Offline execution is verified using a fresh kernel with external TCP connections
-blocked, including execution from a relocated project directory. This uses the
-installed dependency environment rather than a newly provisioned environment.
-All analysis code is contained in the notebook; no helper scripts are needed.
+All analysis and export code is in the final notebook. Earlier notebooks and
+presentation figures are available in the
+[experiment checkpoint](https://github.com/xzx0716/DSAA1001/tree/244e987c8819056543568a0cc94949c84b090d68).
 
 ## Data Source and Version
 
@@ -121,8 +88,9 @@ The files in `data/documentation/` are supporting source documentation, not
 additional observation datasets. The official dictionary explains field meanings;
 `source_verification.json` records a later read-only count/date-range check and
 source URLs. Neither adds rows or model features. Both are included because the
-written interpretation cites them. Raw inputs read by the notebook are only the
-compressed snapshot and its download metadata.
+written interpretation cites them. The notebook reads the compressed snapshot
+and its download metadata for analysis, then reads the teaching team's input
+for prediction export after choosing the model and threshold.
 
 Acquisition reused the instructor's column mapping, CSV conversion and metadata
 writer. Temporary download code added gzip transport, 5,000-row pagination,
