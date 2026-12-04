@@ -5,8 +5,8 @@
 | Member | Student ID | Contribution |
 |---|---|---|
 | Zhenxing XIE (谢振兴) | 50035586 | Contributed to data collection, EDA, data-quality checks and historical feature engineering. Compared models using chronological validation, analysed errors, prepared figures and verified the final notebook and predictions. |
-| Ruibo SHEN | | |
-| Boren ZHENG | 50025036 | part of modelling and the analysis brief |
+| Ruibo SHEN | 50060309 | Contributed to early modelling exploration, reviewed the report, and provided feedback for improvement. |
+| Boren ZHENG | 50025036 | Contributed to EDA, modelling and the analysis brief |
 
 **Assessment 2 submission notebook:** [Assessment_2_Final.ipynb](Assessment_2_Final.ipynb).
 
