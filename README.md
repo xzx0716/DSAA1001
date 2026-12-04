@@ -4,7 +4,7 @@
 
 | Member | Student ID | Contribution |
 |---|---|---|
-| Zhenxing XIE (谢振兴) | 50035586 | Historical data collection and verification, exploratory data analysis (EDA), and revisions to the data-quality checks. Designed pre-inspection features from licence history, past violations, and failure rates for comparable inspections. Conducted chronological cross-validation and Macro-F1 model comparisons, tuned the classification threshold on validation data, and analysed feature contributions and missed failures in re-inspections. Prepared figures for the presentation, consolidated the final notebook, and verified offline execution and the prediction CSV. |
+| Zhenxing XIE (谢振兴) | 50035586 | Contributed to data collection, EDA, data-quality checks and historical feature engineering. Compared models using chronological validation, analysed errors, prepared figures and verified the final notebook and predictions. |
 | Ruibo SHEN | | |
 | Boren ZHENG | 50025036 | part of modelling and the analysis brief |
 
