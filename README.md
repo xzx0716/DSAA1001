@@ -1,5 +1,13 @@
 # DSAA1001: Chicago Food Inspections
 
+### Project Group 6
+
+| Member | Student ID | Contribution |
+|---|---|---|
+| Zhenxing XIE | | |
+| Ruibo SHEN | | |
+| Boren ZHENG | 50025036 | part of modelling and the analysis brief |
+
 **Assessment 2 submission notebook:** [Assessment_2_Final.ipynb](Assessment_2_Final.ipynb).
 
 Predict whether a food inspection will Fail using information available before
@@ -24,8 +32,9 @@ January–September 2026 internal evaluation. The threshold of 0.31 comes from
    with pre-inspection fields. The course handoff bundle includes this file at
    the expected path.
 3. With the repository root as the working directory, open
-   `Assessment_2_Final.ipynb` and choose Restart Kernel / Run All. The last cell
-   writes `predictions.csv` at the repository root.
+   `Assessment_2_Final.ipynb` and choose Restart Kernel / Run All.
+   Allow about **3 minutes** on the tested setup, depending on your hardware.
+   The last cell writes `predictions.csv` at the repository root.
 4. Use the checker from the release to verify the output:
 
    ```sh
